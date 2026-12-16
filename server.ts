@@ -21,6 +21,7 @@ import {
   deleteExpiredSessionsDb,
   getSessionByTokenDb,
 } from './src/db/repository.ts';
+import { isPostgresConfigured } from './src/db/index.ts';
 import {
   DEFAULT_SITE_SETTINGS,
   ensureDbLoaded,
@@ -61,6 +62,14 @@ async function resolveWsTokenUserId(token: string | null | undefined): Promise<s
 }
 
 async function bootstrap() {
+  if (isProd) {
+    if (!isPostgresConfigured()) {
+      throw new Error(
+        'DATABASE_URL (or supported SQL_* variables) must be set in production.'
+      );
+    }
+  }
+
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '10mb' }));
