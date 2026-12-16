@@ -13,7 +13,7 @@ Before the first deployment:
 
 Production startup requires PostgreSQL and refuses to run with an ephemeral local database. The free web service can spin down after inactivity, causing cold starts. The database resource in `render.yaml` is intended for new deployments; for an existing service with data, keep its current database and `DATABASE_URL` rather than switching it to a new empty database.
 
-The build command builds the Vite frontend, the pre-deploy command syncs the Drizzle schema, and the start command runs the Express server with WebSocket support.
+The build command installs dependencies, builds the Vite frontend, and syncs the Drizzle schema (the free Render tier does not support a separate pre-deploy command). The start command runs the Express server with WebSocket support.
 
 The app listens on Render's assigned `PORT`. Keep the existing `SESSION_SECRET` value (at least 16 characters) or keep the `DATABASE_URL` unchanged so active sessions remain valid across redeploys. Rotating the database password or recreating the Render service changes the derived secret and invalidates existing sessions. Keep the web service at one instance because the app's live state and schedulers are process-local. If applying this file through a Blueprint to an existing service, preserve its current `SESSION_SECRET`; the generated value is intended for a new service.
 
