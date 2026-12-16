@@ -664,7 +664,7 @@ export function HomeView({
 
       {openFolder === null ? (
         /* Animated 3D Folders Overview with Hologram Shadows */
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 pt-1 animate-fade-up">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-7 pt-1 animate-fade-up">
           {/* 1. Casino -> Original Folder */}
           <section aria-labelledby="folder-casino-heading" className="flex flex-col">
             <div className="flex items-center justify-between px-1 mb-2.5">
@@ -710,7 +710,7 @@ export function HomeView({
                 {/* Front Animated Folder Cover + Themed Artwork + Hologram */}
                 <div className="folder-cover-3d relative z-10 flex-1 overflow-hidden rounded-2xl rounded-tl-none border border-stone-200 dark:border-amber-500/35 bg-white dark:bg-[#18171A] flex flex-col justify-between shadow-[0_18px_38px_-18px_rgba(245,158,11,0.38)] group-hover:border-amber-500/75 dark:group-hover:border-amber-400/75 group-hover:shadow-[0_24px_48px_-14px_rgba(245,158,11,0.55)]">
                   {/* Themed Folder Topic Artwork */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141316]">
+                  <div className="relative aspect-[16/8] md:aspect-[16/9] w-full overflow-hidden bg-[#141316]">
                     {!failedZoneImgs.original ? (
                       <img
                         src={originalZoneImg}
@@ -751,7 +751,7 @@ export function HomeView({
                     </div>
                   </div>
 
-                  <div className="relative z-10 flex-1 p-5 sm:p-6 pt-3 flex flex-col justify-between gap-5">
+                  <div className="relative z-10 flex-1 p-4 sm:p-6 pt-3 flex flex-col justify-between gap-3 sm:gap-5">
                     <div className="space-y-1.5">
                       <h3 className="font-display text-xl font-extrabold text-stone-950 dark:text-white">
                         Original Zone
@@ -761,7 +761,7 @@ export function HomeView({
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-stone-200 dark:border-amber-500/[0.14] flex items-center justify-between text-xs font-mono">
+                    <div className="pt-3 sm:pt-4 border-t border-stone-200 dark:border-amber-500/[0.14] flex items-center justify-between text-xs font-mono">
                       <span className="inline-flex items-center gap-1.5 text-stone-600 dark:text-stone-300">
                         <ShieldCheck className="w-3.5 h-3.5 text-amber-500" />
                         <span className="tabular-nums">{ORIGINAL_CASINO_GAMES.length} Games</span>
@@ -822,7 +822,7 @@ export function HomeView({
                 {/* Front Animated Folder Cover + Themed Artwork + Hologram */}
                 <div className="folder-cover-3d relative z-10 flex-1 overflow-hidden rounded-2xl rounded-tl-none border border-stone-200 dark:border-cyan-500/30 bg-white dark:bg-[#18171A] flex flex-col justify-between shadow-[0_18px_36px_-18px_rgba(34,211,238,0.35)] group-hover:border-cyan-500/70 dark:group-hover:border-cyan-400/70 group-hover:shadow-[0_24px_46px_-14px_rgba(34,211,238,0.52)]">
                   {/* Themed Folder Topic Artwork */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141316]">
+                  <div className="relative aspect-[16/8] md:aspect-[16/9] w-full overflow-hidden bg-[#141316]">
                     {!failedZoneImgs.skill ? (
                       <img
                         src={skillZoneImg}
@@ -862,7 +862,7 @@ export function HomeView({
                     </div>
                   </div>
 
-                  <div className="relative z-10 flex-1 p-5 sm:p-6 pt-3 flex flex-col justify-between gap-5">
+                  <div className="relative z-10 flex-1 p-4 sm:p-6 pt-3 flex flex-col justify-between gap-3 sm:gap-5">
                     <div className="space-y-1.5">
                       <h3 className="font-display text-xl font-extrabold text-stone-950 dark:text-white">
                         Skill Game Zone
@@ -933,7 +933,7 @@ export function HomeView({
                 {/* Front Animated Folder Cover + Themed Artwork + Hologram */}
                 <div className="folder-cover-3d relative z-10 flex-1 overflow-hidden rounded-2xl rounded-tl-none border border-stone-200 dark:border-orange-500/[0.22] bg-white dark:bg-[#18171A] flex flex-col justify-between shadow-[0_18px_36px_-18px_rgba(234,88,12,0.32)] group-hover:border-orange-500/60 dark:group-hover:border-orange-400/60 group-hover:shadow-[0_24px_46px_-14px_rgba(234,88,12,0.48)]">
                   {/* Themed Folder Topic Artwork */}
-                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141316]">
+                  <div className="relative aspect-[16/8] md:aspect-[16/9] w-full overflow-hidden bg-[#141316]">
                     {!failedZoneImgs.sports ? (
                       <img
                         src={sportsZoneImg}
@@ -973,7 +973,7 @@ export function HomeView({
                     </div>
                   </div>
 
-                  <div className="relative z-10 flex-1 p-5 sm:p-6 pt-3 flex flex-col justify-between gap-5">
+                  <div className="relative z-10 flex-1 p-4 sm:p-6 pt-3 flex flex-col justify-between gap-3 sm:gap-5">
                     <div className="space-y-1.5">
                       <h3 className="font-display text-xl font-extrabold text-stone-950 dark:text-white">
                         Sports Book Zone
@@ -983,7 +983,7 @@ export function HomeView({
                       </p>
                     </div>
 
-                    <div className="pt-4 border-t border-stone-200 dark:border-amber-500/[0.12] flex items-center justify-between text-xs font-mono text-stone-500 dark:text-stone-400">
+                    <div className="pt-3 sm:pt-4 border-t border-stone-200 dark:border-amber-500/[0.12] flex items-center justify-between text-xs font-mono text-stone-500 dark:text-stone-400">
                       <span>Global Markets</span>
                       <span className="inline-flex items-center gap-1.5 text-orange-600 dark:text-orange-400 font-semibold">
                         <Clock className="w-3.5 h-3.5" />

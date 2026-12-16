@@ -177,7 +177,6 @@ export default function App() {
   const [focusPersonalChatUserId, setFocusPersonalChatUserId] = useState<string | null>(null);
   const [latestSupportMessage, setLatestSupportMessage] = useState<SupportMessage | null>(null);
   const [personalChatOpen, setPersonalChatOpen] = useState(false);
-  const [personalUnreadCount, setPersonalUnreadCount] = useState(0);
 
   const [userNotifications, setUserNotifications] = useState<TxNotification[]>([]);
   const [adminAlerts, setAdminAlerts] = useState<AdminTxRequestAlert[]>([]);
@@ -1144,22 +1143,6 @@ export default function App() {
                     </div>
                   )}
                 </div>
-                {!user.isAdmin && (
-                  <button
-                    type="button"
-                    onClick={() => setPersonalChatOpen((o) => !o)}
-                    className="relative inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-orange-50 hover:bg-orange-100 dark:bg-orange-500/15 dark:hover:bg-orange-500/25 border border-orange-400/50 text-xs font-medium text-orange-800 dark:text-orange-300 whitespace-nowrap shrink-0 cursor-pointer"
-                    title="Open your Personal Admin Chat Box"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span className="hidden 2xl:inline">Inbox</span>
-                    {personalUnreadCount > 0 && (
-                      <span className="min-w-[16px] h-4 px-1 rounded bg-red-600 text-white font-mono text-[10px] font-bold flex items-center justify-center">
-                        {personalUnreadCount > 9 ? '9+' : personalUnreadCount}
-                      </span>
-                    )}
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => void handleLogout()}
@@ -1711,7 +1694,6 @@ export default function App() {
         }
         open={personalChatOpen}
         onOpenChange={setPersonalChatOpen}
-        onUnreadChange={setPersonalUnreadCount}
         onRequireAuth={() => setAuthModalOpen(true)}
       />
 

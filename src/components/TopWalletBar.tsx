@@ -169,7 +169,7 @@ export function TopWalletBar({
           </span>
           <span
             className={`block truncate font-mono font-extrabold tabular-nums text-stone-900 dark:text-white ${
-              compact ? 'text-sm' : 'text-[15px]'
+              compact ? 'text-base font-black' : 'text-[15px]'
             }`}
           >
             {formatWalletUsd(activeWalletObj.balance)}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Headphones, MessageSquare, Minimize2, Send, Shield, X } from 'lucide-react';
+import { ExternalLink, Headphones, Minimize2, Send, Shield, X } from 'lucide-react';
 import { apiRequest } from '../lib/api';
 import type { ClientUser, SupportMessage } from '../types';
 
@@ -9,7 +9,6 @@ interface PersonalChatBoxProps {
   liveSupportUrl?: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onUnreadChange?: (count: number) => void;
   onRequireAuth: () => void;
 }
 
@@ -19,7 +18,6 @@ export function PersonalChatBox({
   liveSupportUrl = 'https://t.me/Hourdrop',
   open,
   onOpenChange,
-  onUnreadChange,
   onRequireAuth,
 }: PersonalChatBoxProps) {
   const [messages, setMessages] = useState<SupportMessage[]>([]);
@@ -33,7 +31,6 @@ export function PersonalChatBox({
     if (!user || user.isAdmin) {
       setMessages([]);
       setUnreadCount(0);
-      onUnreadChange?.(0);
       return;
     }
     try {
@@ -43,11 +40,10 @@ export function PersonalChatBox({
       setMessages(res.messages || []);
       const count = res.unreadCount || 0;
       setUnreadCount(count);
-      onUnreadChange?.(count);
     } catch {
       // Ignore transient poll errors
     }
-  }, [user, onUnreadChange]);
+  }, [user]);
 
   useEffect(() => {
     void loadMessages();
@@ -60,11 +56,10 @@ export function PersonalChatBox({
       void apiRequest('/api/support/read', { method: 'POST' })
         .then(() => {
           setUnreadCount(0);
-          onUnreadChange?.(0);
         })
         .catch(() => {});
     }
-  }, [open, messages.length, unreadCount, user, onUnreadChange]);
+  }, [open, messages.length, unreadCount, user]);
 
   useEffect(() => {
     if (!latestSupportMessage || !user || user.isAdmin) return;
@@ -80,19 +75,14 @@ export function PersonalChatBox({
       if (open) {
         void apiRequest('/api/support/read', { method: 'POST' }).catch(() => {});
         setUnreadCount(0);
-        onUnreadChange?.(0);
       } else {
-        setUnreadCount((c) => {
-          const next = c + 1;
-          onUnreadChange?.(next);
-          return next;
-        });
+        setUnreadCount((count) => count + 1);
         onOpenChange(true);
       }
     }
-  }, [latestSupportMessage, user, open, onOpenChange, onUnreadChange]);
+  }, [latestSupportMessage, user, open, onOpenChange]);
 
-  if (!user || user.isAdmin) return null;
+  if (!user || user.isAdmin || !open) return null;
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -122,24 +112,7 @@ export function PersonalChatBox({
 
   return (
     <div className="fixed bottom-4 left-4 z-40">
-      {!open ? (
-        <button
-          type="button"
-          onClick={() => onOpenChange(true)}
-          className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-stone-50 dark:bg-[#18171A] dark:hover:bg-[#221F25] border border-amber-500/50 dark:border-amber-400/45 shadow-xl dark:shadow-2xl text-xs font-semibold text-stone-900 dark:text-white cursor-pointer transition-colors"
-        >
-          <span className="w-6 h-6 rounded-lg bg-amber-400/15 dark:bg-amber-400/20 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
-            <MessageSquare className="w-3.5 h-3.5" />
-          </span>
-          <span>Personal Admin Chat</span>
-          {unreadCount > 0 && (
-            <span className="min-w-[18px] h-[18px] px-1 rounded bg-red-600 text-white font-mono text-[10px] font-bold flex items-center justify-center">
-              {unreadCount > 9 ? '9+' : unreadCount}
-            </span>
-          )}
-        </button>
-      ) : (
-        <div className="w-[330px] sm:w-[360px] h-[420px] bg-white dark:bg-[#18171A] border border-amber-500/45 dark:border-amber-400/45 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
+      <div className="w-[330px] sm:w-[360px] h-[420px] bg-white dark:bg-[#18171A] border border-amber-500/45 dark:border-amber-400/45 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
           <div className="px-4 py-3 border-b border-stone-200 dark:border-amber-500/[0.14] bg-stone-50 dark:bg-[#111113] flex items-center justify-between gap-2 shrink-0">
             <div className="flex items-center gap-2 min-w-0">
               <div className="w-7 h-7 rounded-lg bg-amber-400/15 dark:bg-amber-400/20 border border-amber-400/40 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
@@ -255,8 +228,7 @@ export function PersonalChatBox({
               </button>
             </div>
           </form>
-        </div>
-      )}
+      </div>
     </div>
   );
 }
