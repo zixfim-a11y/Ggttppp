@@ -7,7 +7,7 @@ Use the `render.yaml` Blueprint from this repository to create or redeploy the s
 Before the first deployment:
 
 1. Create or attach a PostgreSQL database and set `DATABASE_URL` to its connection string.
-2. Set `SESSION_SECRET` to a stable random string of at least 16 characters.
+2. The Blueprint generates a stable `SESSION_SECRET` automatically for a new service. Do not replace it between deploys.
 3. Set `KYC_DOCUMENT_SECRET` to a stable random string of at least 32 characters if KYC document uploads will be used.
 4. Set `APP_URL` to the final public Render URL after the service is created.
 
@@ -15,7 +15,7 @@ Production startup requires PostgreSQL and refuses to run with an ephemeral loca
 
 The included `render.yaml` configures the Node web service without provisioning a new database. To redeploy an existing Render service, keep its existing database and set `DATABASE_URL` to that database's connection string in the service environment. The build command builds the Vite frontend, the pre-deploy command syncs the Drizzle schema when database configuration is present, and the start command runs the Express server with WebSocket support.
 
-The app listens on Render's assigned `PORT`. Keep the existing `SESSION_SECRET` value (at least 16 characters) so active sessions remain valid across redeploys. Keep the web service at one instance because the app's live state and schedulers are process-local. If applying this file through a Blueprint, link it to the existing web service rather than creating a duplicate, and provide the existing `DATABASE_URL` and `SESSION_SECRET` values when prompted.
+The app listens on Render's assigned `PORT`. Keep the existing `SESSION_SECRET` value (at least 16 characters) so active sessions remain valid across redeploys. Keep the web service at one instance because the app's live state and schedulers are process-local. If applying this file through a Blueprint to an existing service, preserve its current `SESSION_SECRET`; the generated value is intended for a new service.
 
 For a dashboard-managed Render service, use `npm ci --include=dev --legacy-peer-deps && npm run build` as the build command, `npm run db:push` as the pre-deploy command, and `npm start` as the start command. Set `NODE_ENV=production` and keep the existing `DATABASE_URL` and `SESSION_SECRET` environment variables.
 
