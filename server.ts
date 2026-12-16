@@ -65,6 +65,9 @@ async function bootstrap() {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '10mb' }));
 
+  app.get('/api/health', (_req, res) => {
+    res.status(200).json({ status: 'ok' });
+  });
   app.use('/api', createApiRouter());
 
   const vitePromise = !isProd
