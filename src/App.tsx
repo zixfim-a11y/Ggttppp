@@ -1562,11 +1562,12 @@ export default function App() {
         <div className="grid grid-cols-5 items-end h-[4.75rem] px-2">
           <button
             type="button"
-            onClick={() => setMobileQuickMenuOpen((open) => !open)}
-            aria-label="Open quick navigation"
-            aria-expanded={mobileQuickMenuOpen}
-            aria-controls="mobile-quick-menu"
-            className={`mobile-bottom-nav-item ${mobileQuickMenuOpen ? 'is-active' : ''}`}
+            onClick={() => {
+              setMobileQuickMenuOpen(false);
+              setMobileSidebarOpen(true);
+            }}
+            aria-label="Open sidebar menu"
+            className="mobile-bottom-nav-item"
           >
             <Menu className="w-5 h-5" />
             <span>Menu</span>
@@ -1582,9 +1583,11 @@ export default function App() {
           </button>
           <button
             type="button"
-            onClick={() => setSection('wallet')}
-            aria-current={section === 'wallet' ? 'page' : undefined}
-            className={`mobile-wallet-tab ${section === 'wallet' ? 'is-active' : ''}`}
+            onClick={() => setMobileQuickMenuOpen((open) => !open)}
+            aria-label="Open quick navigation"
+            aria-expanded={mobileQuickMenuOpen}
+            aria-controls="mobile-quick-menu"
+            className={`mobile-brand-tab ${mobileQuickMenuOpen ? 'is-active' : ''}`}
           >
             <video
               src="/assets/startup-animation.mp4"
@@ -1594,9 +1597,9 @@ export default function App() {
               playsInline
               aria-hidden="true"
               draggable={false}
-              className="mobile-wallet-logo h-10 w-10 rounded-xl object-cover"
+              className="mobile-brand-logo h-12 w-12 object-cover"
             />
-            <span className="sr-only">Wallet</span>
+            <span className="sr-only">Quick navigation</span>
           </button>
           <button
             type="button"
