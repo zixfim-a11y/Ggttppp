@@ -7,7 +7,7 @@ Use the `render.yaml` Blueprint from this repository to create or redeploy the s
 Before the first deployment:
 
 1. Create or attach a PostgreSQL database and set `DATABASE_URL` to its connection string.
-2. The Blueprint generates a stable `SESSION_SECRET` automatically for a new service. Do not replace it between deploys.
+2. The Blueprint generates a stable `SESSION_SECRET` automatically for a new service. If you create a Render web service without using the Blueprint, the app derives a stable secret from `DATABASE_URL` and Render's service ID, so no manual session secret is required. Keep the database URL unchanged to keep sessions valid.
 3. Set `KYC_DOCUMENT_SECRET` to a stable random string of at least 32 characters if KYC document uploads will be used.
 4. Set `APP_URL` to the final public Render URL after the service is created.
 
@@ -15,11 +15,11 @@ Production startup requires PostgreSQL and refuses to run with an ephemeral loca
 
 The included `render.yaml` configures the Node web service without provisioning a new database. To redeploy an existing Render service, keep its existing database and set `DATABASE_URL` to that database's connection string in the service environment. The build command builds the Vite frontend, the pre-deploy command syncs the Drizzle schema when database configuration is present, and the start command runs the Express server with WebSocket support.
 
-The app listens on Render's assigned `PORT`. Keep the existing `SESSION_SECRET` value (at least 16 characters) so active sessions remain valid across redeploys. Keep the web service at one instance because the app's live state and schedulers are process-local. If applying this file through a Blueprint to an existing service, preserve its current `SESSION_SECRET`; the generated value is intended for a new service.
+The app listens on Render's assigned `PORT`. Keep the existing `SESSION_SECRET` value (at least 16 characters) or keep the `DATABASE_URL` unchanged so active sessions remain valid across redeploys. Rotating the database password or recreating the Render service changes the derived secret and invalidates existing sessions. Keep the web service at one instance because the app's live state and schedulers are process-local. If applying this file through a Blueprint to an existing service, preserve its current `SESSION_SECRET`; the generated value is intended for a new service.
 
 For a dashboard-managed Render service, use `npm ci --include=dev --legacy-peer-deps && npm run build` as the build command, `npm run db:push` as the pre-deploy command, and `npm start` as the start command. Set `NODE_ENV=production` and keep the existing `DATABASE_URL` and `SESSION_SECRET` environment variables.
 
-For encrypted manual KYC document review, set a stable `KYC_DOCUMENT_SECRET` of at least 32 characters in the service environment. Back it up securely and keep the same value across deploys; changing or losing it makes previously submitted documents unreadable. Without this secret (or a `SESSION_SECRET` of at least 32 characters), KYC uploads are unavailable.
+For encrypted manual KYC document review, set a stable `KYC_DOCUMENT_SECRET` of at least 32 characters in the service environment. Back it up securely and keep the same value across deploys; changing or losing it makes previously submitted documents unreadable. If omitted, KYC encryption uses the resolved session secret, so a change to the derived session secret also makes previously submitted documents unreadable.
 
 Set `APP_URL` to the public Render URL in the service's environment settings. Add `GEMINI_API_KEY` if Gemini-powered features are needed. For automated email, configure either `RESEND_API_KEY` or the `SMTP_*` settings (including `EMAIL_FROM`). Optional `ETHERSCAN_API_KEY` and `BSCSCAN_API_KEY` improve on-chain verification. Review schema changes carefully before deploying to a database with existing data.
 

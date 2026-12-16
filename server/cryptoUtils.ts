@@ -1,19 +1,7 @@
 import crypto from 'node:crypto';
+import { resolveSessionSecret } from './sessionSecret.ts';
 
-function loadOrDeriveSessionSecret(): string {
-  if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16) {
-    return process.env.SESSION_SECRET;
-  }
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error(
-      'SESSION_SECRET (>= 16 chars) must be set in production. Refusing to derive a secret from public config.'
-    );
-  }
-  // Development only: random per-boot secret (sessions reset on restart).
-  return crypto.randomBytes(32).toString('hex');
-}
-
-const SESSION_SECRET = loadOrDeriveSessionSecret();
+const SESSION_SECRET = resolveSessionSecret(process.env);
 
 export function hashPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -79,7 +67,9 @@ function getKycDocumentKey(): Buffer {
     process.env.KYC_DOCUMENT_SECRET ||
     (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 32
       ? process.env.SESSION_SECRET
-      : '');
+      : process.env.NODE_ENV === 'production' && !process.env.SESSION_SECRET
+        ? SESSION_SECRET
+        : '');
   if (secret.length < 32) {
     throw new Error('Set KYC_DOCUMENT_SECRET to a secret of at least 32 characters.');
   }
