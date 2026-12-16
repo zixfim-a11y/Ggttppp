@@ -2,16 +2,16 @@
 
 ## Deploy on Render
 
-Use the `render.yaml` Blueprint from this repository to create a new service and PostgreSQL database. The Blueprint uses Render's `basic-256mb` PostgreSQL plan, which is a paid persistent database.
+Use the `render.yaml` Blueprint from this repository to create a new service and PostgreSQL database on Render's free plans.
 
 Before the first deployment:
 
-1. The Blueprint creates PostgreSQL and wires its connection string into `DATABASE_URL`.
+1. The Blueprint creates a free PostgreSQL database and wires its connection string into `DATABASE_URL`. Render free databases expire after 30 days, so export your data before then.
 2. The Blueprint generates a stable `SESSION_SECRET` automatically. If you create a Render web service without using the Blueprint, the app derives a stable secret from `DATABASE_URL` and Render's service ID, so no manual session secret is required. Keep the database URL unchanged to keep sessions valid.
 3. Set `KYC_DOCUMENT_SECRET` to a stable random string of at least 32 characters if KYC document uploads will be used.
 4. Set `APP_URL` to the final public Render URL after the service is created.
 
-Production startup requires PostgreSQL and refuses to run with an ephemeral local database. The database resource in `render.yaml` is intended for new deployments; for an existing service with data, keep its current database and `DATABASE_URL` rather than switching it to a new empty database.
+Production startup requires PostgreSQL and refuses to run with an ephemeral local database. The free web service can spin down after inactivity, causing cold starts. The database resource in `render.yaml` is intended for new deployments; for an existing service with data, keep its current database and `DATABASE_URL` rather than switching it to a new empty database.
 
 The build command builds the Vite frontend, the pre-deploy command syncs the Drizzle schema, and the start command runs the Express server with WebSocket support.
 
