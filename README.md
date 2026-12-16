@@ -2,18 +2,18 @@
 
 ## Deploy on Render
 
-Use the `render.yaml` Blueprint from this repository to create or redeploy the service.
+Use the `render.yaml` Blueprint from this repository to create a new service and PostgreSQL database. The Blueprint uses Render's `basic-256mb` PostgreSQL plan, which is a paid persistent database.
 
 Before the first deployment:
 
-1. Create or attach a PostgreSQL database and set `DATABASE_URL` to its connection string.
-2. The Blueprint generates a stable `SESSION_SECRET` automatically for a new service. If you create a Render web service without using the Blueprint, the app derives a stable secret from `DATABASE_URL` and Render's service ID, so no manual session secret is required. Keep the database URL unchanged to keep sessions valid.
+1. The Blueprint creates PostgreSQL and wires its connection string into `DATABASE_URL`.
+2. The Blueprint generates a stable `SESSION_SECRET` automatically. If you create a Render web service without using the Blueprint, the app derives a stable secret from `DATABASE_URL` and Render's service ID, so no manual session secret is required. Keep the database URL unchanged to keep sessions valid.
 3. Set `KYC_DOCUMENT_SECRET` to a stable random string of at least 32 characters if KYC document uploads will be used.
 4. Set `APP_URL` to the final public Render URL after the service is created.
 
-Production startup requires PostgreSQL and refuses to run with an ephemeral local database.
+Production startup requires PostgreSQL and refuses to run with an ephemeral local database. The database resource in `render.yaml` is intended for new deployments; for an existing service with data, keep its current database and `DATABASE_URL` rather than switching it to a new empty database.
 
-The included `render.yaml` configures the Node web service without provisioning a new database. To redeploy an existing Render service, keep its existing database and set `DATABASE_URL` to that database's connection string in the service environment. The build command builds the Vite frontend, the pre-deploy command syncs the Drizzle schema when database configuration is present, and the start command runs the Express server with WebSocket support.
+The build command builds the Vite frontend, the pre-deploy command syncs the Drizzle schema, and the start command runs the Express server with WebSocket support.
 
 The app listens on Render's assigned `PORT`. Keep the existing `SESSION_SECRET` value (at least 16 characters) or keep the `DATABASE_URL` unchanged so active sessions remain valid across redeploys. Rotating the database password or recreating the Render service changes the derived secret and invalidates existing sessions. Keep the web service at one instance because the app's live state and schedulers are process-local. If applying this file through a Blueprint to an existing service, preserve its current `SESSION_SECRET`; the generated value is intended for a new service.
 

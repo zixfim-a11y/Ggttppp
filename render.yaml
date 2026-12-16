@@ -15,10 +15,18 @@ services:
       - key: NODE_ENV
         value: production
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: hourdrop-db
+          property: connectionString
       - key: SESSION_SECRET
         generateValue: true
       - key: KYC_DOCUMENT_SECRET
         sync: false
       - key: APP_URL
         sync: false
+
+databases:
+  - name: hourdrop-db
+    databaseName: hourdrop
+    user: hourdrop
+    plan: basic-256mb
