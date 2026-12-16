@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertTriangle, BarChart3, Bell, ChevronDown, ExternalLink, Gamepad2, LogOut, Megaphone, Menu, MessageSquare, Moon, Settings, ShieldCheck, Sun, Swords, Trophy, User, Wallet, X } from 'lucide-react';
+import { AlertTriangle, BarChart3, Bell, ChevronDown, ExternalLink, Gamepad2, LogOut, Megaphone, Menu, MessageSquare, Moon, Settings, ShieldCheck, Snowflake, Sun, Swords, Trophy, User, Wallet, X } from 'lucide-react';
 import { applyTheme, getStoredTheme, type ThemeMode } from './lib/theme';
 import { applyWalletTheme } from './lib/walletTheme';
 import {
@@ -143,6 +143,7 @@ export default function App() {
   const [mobileQuickMenuOpen, setMobileQuickMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [theme, setTheme] = useState<ThemeMode>(() => applyTheme(getStoredTheme()));
+  const [winterEffects, setWinterEffects] = useState(false);
   const [user, setUser] = useState<ClientUser | null>(null);
   const [rainConfig, setRainConfig] = useState<RainConfig>(DEFAULT_RAIN_CONFIG);
   const [siteSettings, setSiteSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
@@ -973,6 +974,23 @@ export default function App() {
   return (
     <div className="min-h-dvh w-full max-w-full overflow-x-clip bg-[var(--valence-bg)] dark:bg-[#111113] text-stone-900 dark:text-stone-100 flex flex-col transition-colors duration-200">
       <StartupSplash siteName={siteSettings.siteName || 'HourDrop'} />
+      {winterEffects && (
+        <div className="winter-snow" aria-hidden="true">
+          {Array.from({ length: 24 }, (_, index) => (
+            <span
+              key={index}
+              style={{
+                left: `${(index * 37) % 100}%`,
+                animationDelay: `${(index % 8) * -0.8}s`,
+                animationDuration: `${7 + (index % 5)}s`,
+                fontSize: `${10 + (index % 4) * 4}px`,
+              }}
+            >
+              •
+            </span>
+          ))}
+        </div>
+      )}
       <div className="h-[3px] w-full valence-spectrum-bar shrink-0" />
       <header className="sticky top-0 z-40 bg-white/95 dark:bg-[#161518]/95 backdrop-blur-md border-b border-stone-200 dark:border-amber-500/[0.14]">
         <div className="h-12 sm:h-14 px-3 sm:px-5 flex items-center justify-between gap-2 sm:gap-3">
@@ -993,7 +1011,6 @@ export default function App() {
               <span className="w-8 h-8 rounded-xl bg-[#19191B] border border-amber-400/50 flex items-center justify-center shadow-[0_0_16px_-4px_rgba(245,158,11,0.45)] transition-transform duration-200 group-hover:scale-105 relative overflow-hidden shrink-0">
                 <video
                   src="/assets/startup-animation.mp4"
-                  poster="/assets/aistudio/1797083378671_bf045f2e.jpg"
                   autoPlay
                   muted
                   loop
@@ -1397,59 +1414,81 @@ export default function App() {
             )}
           </div>
 
-          <footer className="mt-8 pt-4 border-t border-stone-200 dark:border-amber-500/[0.12] flex flex-wrap items-center justify-between gap-3 text-[11px] text-stone-500 dark:text-stone-400">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-semibold text-slate-700 dark:text-slate-300">
-                {siteSettings.siteName || 'HourDrop'}
-              </span>
-              {siteSettings.footerTagline && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span>{siteSettings.footerTagline}</span>
-                </>
-              )}
+          <footer className="casino-footer mt-10">
+            <div className="casino-footer-links">
+              <div>
+                <h2>Support</h2>
+                <button type="button" onClick={() => setPersonalChatOpen(true)}>Help Center</button>
+                <button type="button" onClick={() => setPersonalChatOpen(true)}>Live Support</button>
+                <button type="button" onClick={() => setFairnessModalOpen(true)}>Provably Fair</button>
+                <button type="button" onClick={() => setSection('security')}>SafeZone</button>
+                <button type="button" onClick={() => setSection('security')}>Blog</button>
+              </div>
+              <div>
+                <h2>Legal</h2>
+                <button type="button" onClick={() => setSection('security')}>Terms of Service</button>
+                <button type="button" onClick={() => setSection('security')}>Privacy Policy</button>
+                <button type="button" onClick={() => setSection('security')}>Cookie Policy</button>
+                <button type="button" onClick={() => setSection('security')}>AML Policy</button>
+                <button type="button" onClick={() => setSection('security')}>Responsible Gaming</button>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              {siteSettings.supportEmail && (
-                <a
-                  href={`mailto:${siteSettings.supportEmail}`}
-                  className="hover:text-slate-900 dark:hover:text-white transition-colors"
-                >
-                  {siteSettings.supportEmail}
-                </a>
-              )}
-              <a
-                href={
-                  siteSettings.telegramUrl?.startsWith('https://')
-                    ? siteSettings.telegramUrl
-                    : 'https://t.me/Hourdrop'
-                }
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 text-sky-700 dark:text-sky-300 font-semibold transition-colors"
+
+            <div className="casino-currency-row" aria-label="Supported currencies">
+              {[
+                ['₿', 'bitcoin'], ['◆', 'ethereum'], ['₮', 'tether'], ['$', 'usd coin'],
+                ['≋', 'solana'], ['BNB', 'binance coin'], ['TRX', 'tron'], ['Ł', 'litecoin'],
+                ['Ð', 'dogecoin'], ['POL', 'polygon'],
+              ].map(([symbol, label]) => (
+                <span key={label} title={label} aria-label={label}>{symbol}</span>
+              ))}
+            </div>
+
+            <div className="casino-payment-row" aria-label="Payment methods">
+              <span className="payment-visa">VISA</span>
+              <span className="payment-mastercard"><i /><i /></span>
+              <span className="payment-apple">●Pay</span>
+              <span className="payment-google">G Pay</span>
+            </div>
+
+            <div className="casino-trust-row">
+              <div className="casino-provably-fair">
+                <ShieldCheck aria-hidden="true" />
+                <div>
+                  <strong>Provably Fair</strong>
+                  <span>{siteSettings.siteName || 'HourDrop'} Originals</span>
+                </div>
+              </div>
+              <div className="casino-age-badge" aria-label="18 plus">18+</div>
+            </div>
+
+            <div className="casino-gamecheck">
+              <div className="casino-gamecheck-qr" aria-label="Game check QR code">
+                <i /><i /><i /><i /><i /><i /><i /><i /><i />
+              </div>
+              <div className="casino-gamecheck-copy">
+                <strong>GAMECHECK</strong>
+                <span>CLICK OR SCAN</span>
+                <b>Member ID: {siteSettings.siteName?.slice(0, 3).toUpperCase() || 'HD'}-00381</b>
+              </div>
+            </div>
+
+            <div className="casino-winter-panel">
+              <Snowflake aria-hidden="true" />
+              <div>
+                <strong>Winter effects</strong>
+                <span>Snow on the page and interface for the season.</span>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={winterEffects}
+                aria-label="Toggle winter effects"
+                className={winterEffects ? 'is-on' : ''}
+                onClick={() => setWinterEffects((enabled) => !enabled)}
               >
-                Live Support <ExternalLink className="w-3 h-3" />
-              </a>
-              {siteSettings.discordUrl?.startsWith('https://') && (
-                <a
-                  href={siteSettings.discordUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
-                >
-                  Discord <ExternalLink className="w-3 h-3" />
-                </a>
-              )}
-              {siteSettings.xUrl?.startsWith('https://') && (
-                <a
-                  href={siteSettings.xUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white transition-colors"
-                >
-                  X <ExternalLink className="w-3 h-3" />
-                </a>
-              )}
+                <span />
+              </button>
             </div>
           </footer>
         </main>
@@ -1549,7 +1588,6 @@ export default function App() {
           >
             <video
               src="/assets/startup-animation.mp4"
-              poster="/assets/aistudio/1797083378671_bf045f2e.jpg"
               autoPlay
               muted
               loop

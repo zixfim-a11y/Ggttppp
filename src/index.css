@@ -1544,11 +1544,11 @@ html:not(.dark) [class~="bg-white/95"] {
 }
 
 .mobile-bottom-nav {
-  border: 1px solid color-mix(in srgb, var(--wallet-accent) 22%, transparent);
-  border-radius: 1.5rem;
-  background: color-mix(in srgb, var(--valence-surface) 92%, transparent);
-  box-shadow: 0 12px 34px -16px color-mix(in srgb, var(--wallet-accent) 36%, transparent);
-  color: color-mix(in srgb, var(--valence-text) 82%, var(--wallet-accent));
+  border: 1px solid rgba(96, 165, 250, 0.14);
+  border-radius: 1.2rem;
+  background: rgba(16, 20, 31, 0.96);
+  box-shadow: 0 14px 38px -18px rgba(37, 99, 235, 0.56);
+  color: #cbd5e1;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
@@ -1579,19 +1579,19 @@ html:not(.dark) [class~="bg-white/95"] {
 
 .mobile-wallet-tab {
   display: flex;
-  width: 4.9rem;
-  height: 5.1rem;
+  width: 4.75rem;
+  height: 4.75rem;
   align-items: center;
   justify-content: center;
   justify-self: center;
-  margin-top: -0.85rem;
-  border-radius: 1.35rem;
-  border: 1px solid color-mix(in srgb, #F59E0B 72%, transparent);
-  background: color-mix(in srgb, var(--valence-inset) 88%, var(--valence-bg));
+  margin-top: -0.95rem;
+  border-radius: 1.15rem;
+  border: 1px solid rgba(59, 130, 246, 0.72);
+  background: linear-gradient(145deg, #1d4ed8, #38bdf8);
   color: white;
   box-shadow:
-    0 0 0 1px color-mix(in srgb, #F59E0B 28%, transparent),
-    0 8px 26px -8px color-mix(in srgb, #F59E0B 62%, transparent);
+    0 0 0 1px rgba(96, 165, 250, 0.28),
+    0 10px 24px -8px rgba(37, 99, 235, 0.72);
   cursor: pointer;
   transition: transform 160ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
@@ -1611,6 +1611,324 @@ html:not(.dark) [class~="bg-white/95"] {
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 0 12px -4px color-mix(in srgb, var(--wallet-accent) 72%, transparent);
   animation: mobile-wallet-logo-float 3.2s ease-in-out infinite;
+}
+
+.casino-footer {
+  width: 100%;
+  border-top: 1px solid color-mix(in srgb, #60a5fa 28%, transparent);
+  background:
+    radial-gradient(circle at 12% 72%, rgba(37, 99, 235, 0.16), transparent 31rem),
+    linear-gradient(160deg, color-mix(in srgb, var(--valence-surface) 94%, #0b1732), #111318);
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding: 1.25rem 1rem 7.25rem;
+  color: #d9e2ef;
+  overflow: hidden;
+}
+
+.casino-footer-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.casino-footer-links h2 {
+  margin: 0 0 0.9rem;
+  color: #f8fafc;
+  font-size: 1.15rem;
+  line-height: 1;
+  font-weight: 800;
+}
+
+.casino-footer-links button {
+  display: block;
+  width: 100%;
+  margin: 0 0 0.82rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #8f9aab;
+  text-align: left;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.casino-footer-links button:hover {
+  color: #e8eef8;
+}
+
+.casino-currency-row,
+.casino-payment-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  gap: 0.75rem 0.35rem;
+  padding: 1.2rem 0.15rem 0;
+  text-align: center;
+}
+
+.casino-currency-row span {
+  min-height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #e8edf5;
+  font-size: 1.18rem;
+  font-weight: 800;
+  text-shadow: 0 0 12px rgba(96, 165, 250, 0.28);
+}
+
+.casino-currency-row span:nth-child(1) { color: #f59e0b; }
+.casino-currency-row span:nth-child(2) { color: #a7b9d7; }
+.casino-currency-row span:nth-child(3) { color: #26a17b; }
+.casino-currency-row span:nth-child(4) { color: #38bdf8; }
+.casino-currency-row span:nth-child(5) { color: #14b8a6; }
+
+.casino-payment-row {
+  grid-template-columns: repeat(4, 1fr);
+  padding: 0.45rem 0.2rem 1.25rem;
+  font-weight: 800;
+  color: #eef5ff;
+}
+
+.payment-visa {
+  font-style: italic;
+  letter-spacing: -0.08em;
+  text-shadow: 0 0 0 #fff;
+}
+
+.payment-mastercard {
+  display: inline-flex;
+  justify-content: center;
+}
+
+.payment-mastercard i {
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: #ef4444;
+  opacity: 0.9;
+}
+
+.payment-mastercard i + i {
+  margin-left: -0.42rem;
+  background: #f59e0b;
+  opacity: 0.72;
+}
+
+.payment-apple,
+.payment-google {
+  font-size: 0.78rem;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 0.25rem;
+  padding: 0.22rem;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.casino-trust-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.25rem 0.15rem 1rem;
+}
+
+.casino-provably-fair {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.casino-provably-fair > svg {
+  width: 2.7rem;
+  height: 2.7rem;
+  padding: 0.55rem;
+  border-radius: 0.5rem;
+  color: #60a5fa;
+  background: #1d4ed8;
+  fill: rgba(37, 99, 235, 0.18);
+}
+
+.casino-provably-fair div {
+  display: grid;
+}
+
+.casino-provably-fair strong {
+  font-size: 1.25rem;
+  color: #f8fafc;
+}
+
+.casino-provably-fair span {
+  color: #9aa6b7;
+  font-size: 0.82rem;
+}
+
+.casino-age-badge {
+  display: grid;
+  width: 3.8rem;
+  height: 3.8rem;
+  place-items: center;
+  border: 0.22rem solid #cbd5e1;
+  border-radius: 50%;
+  color: #e2e8f0;
+  font-size: 1.18rem;
+  font-weight: 900;
+  box-shadow: 0 0 0 0.18rem rgba(148, 163, 184, 0.16);
+}
+
+.casino-gamecheck {
+  display: grid;
+  grid-template-columns: 5.2rem 1fr;
+  width: min(100%, 23rem);
+  min-height: 6.1rem;
+  margin: 0.15rem 0 1.25rem;
+  border-radius: 0.35rem;
+  overflow: hidden;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.casino-gamecheck-qr {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.32rem;
+  place-content: center;
+  padding: 0.65rem;
+  background: #fff;
+  border-right: 1px solid #d7e2ec;
+}
+
+.casino-gamecheck-qr i {
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 0.18rem solid #008a63;
+  background:
+    linear-gradient(90deg, transparent 45%, #008a63 45%, #008a63 55%, transparent 55%);
+}
+
+.casino-gamecheck-qr i:nth-child(2),
+.casino-gamecheck-qr i:nth-child(6),
+.casino-gamecheck-qr i:nth-child(8) {
+  background: #008a63;
+  border: 0;
+}
+
+.casino-gamecheck-copy {
+  display: grid;
+  align-content: center;
+  gap: 0.18rem;
+  padding: 0.55rem 0.7rem;
+  background:
+    linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.88)),
+    #dbeafe;
+}
+
+.casino-gamecheck-copy strong {
+  color: #008a63;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
+.casino-gamecheck-copy span {
+  color: #008a63;
+  font-size: 0.66rem;
+  font-weight: 900;
+}
+
+.casino-gamecheck-copy b {
+  margin-top: 0.55rem;
+  padding: 0.42rem 0.5rem;
+  background: #047857;
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.casino-winter-panel {
+  display: grid;
+  grid-template-columns: 2.8rem 1fr auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
+.casino-winter-panel > svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  color: #dbeafe;
+}
+
+.casino-winter-panel div {
+  min-width: 0;
+  display: grid;
+}
+
+.casino-winter-panel strong {
+  color: #f8fafc;
+  font-size: 1.12rem;
+}
+
+.casino-winter-panel span {
+  color: #7f8b9d;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.casino-winter-panel button {
+  width: 2.6rem;
+  height: 1.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: #334155;
+  padding: 0.15rem;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.casino-winter-panel button span {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  background: #cbd5e1;
+  transition: transform 180ms ease;
+}
+
+.casino-winter-panel button.is-on {
+  background: #2563eb;
+}
+
+.casino-winter-panel button.is-on span {
+  transform: translateX(1.15rem);
+  background: #fff;
+}
+
+.winter-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.winter-snow span {
+  position: absolute;
+  top: -2rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 7px rgba(191, 219, 254, 0.9);
+  animation-name: winter-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes winter-snow-fall {
+  to {
+    transform: translate3d(2.5rem, 110dvh, 0);
+  }
 }
 
 .wallet-theme-accent-icon {
